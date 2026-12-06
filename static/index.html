@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DODI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <header class="hud-top">
+    <div class="brand">D·O·D·I</div>
+    <div class="meta">
+      <span id="clock">--:--:--</span>
+      <span class="dot" id="link-dot"></span><span id="link-text">LINKING</span>
+    </div>
+  </header>
+
+  <main>
+    <aside class="activity" aria-label="Activity">
+      <div class="panel-title">ACTIVITY</div>
+      <div class="activity-list" id="activity">
+        <div class="activity-empty" id="activity-empty">Web searches and commands will show up here.</div>
+      </div>
+    </aside>
+
+    <section class="core">
+      <canvas id="reactor" width="520" height="520" aria-label="Assistant status visualisation"></canvas>
+      <div class="state" id="state">STANDBY</div>
+      <div class="hint" id="hint">Say “Dodi” once to start · “stop” cuts me off · “that's all” ends</div>
+      <div class="tool-chip" id="tool-chip" hidden></div>
+    </section>
+
+    <section class="log" id="log" aria-live="polite"></section>
+  </main>
+
+  <footer class="console">
+    <button id="mic" class="mic" title="Hold space or click to talk" aria-label="Talk">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12Z"/></svg>
+    </button>
+    <form id="form" autocomplete="off">
+      <input id="input" placeholder="Speak, or type a command…" aria-label="Message">
+    </form>
+    <button id="stop" class="stop" title="Cut DODI off (Esc)" hidden>■ STOP</button>
+    <label class="toggle" title="Always listen for the wake word 'Dodi'">
+      <input type="checkbox" id="wake" checked> <span>ALWAYS LISTENING</span>
+    </label>
+    <label class="toggle" title="During a conversation, let DODI ignore speech that was not meant for it">
+      <input type="checkbox" id="smart" checked> <span>SMART EARS</span>
+    </label>
+    <label class="toggle" title="Speak replies with ElevenLabs">
+      <input type="checkbox" id="voice" checked> <span>VOICE</span>
+    </label>
+    <button id="reset" class="ghost" title="Clear conversation">RESET</button>
+  </footer>
+
+  <div class="boot" id="boot">
+    <button id="boot-btn">
+      <span class="boot-title">D·O·D·I</span>
+      <span class="boot-sub">TAP TO ACTIVATE</span>
+    </button>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
